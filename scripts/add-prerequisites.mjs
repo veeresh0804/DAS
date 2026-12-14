@@ -1,0 +1,11 @@
+import { encodeCatalog, decodeCatalog } from '../src/lib/curriculum/codec.ts';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { enrichProblems, summarize, TOPICS } from './curriculum-tools.mjs';
+const file = new URL('../src/lib/curriculum/problems-sorted.json', import.meta.url);
+const summary = new URL('../src/lib/curriculum/problems-summary.json', import.meta.url);
+const problems = enrichProblems(decodeCatalog(JSON.parse(readFileSync(file, 'utf8'))));
+const output = JSON.stringify(encodeCatalog(problems, TOPICS));
+if (Buffer.byteLength(output) > 1_000_000) throw new Error('Curriculum exceeds the 1MB budget; review fields before saving');
+writeFileSync(file, output + '\n');
+writeFileSync(summary, JSON.stringify(summarize(problems), null, 2) + '\n');
+console.log('Validated and updated ' + problems.length + ' available problems and summary.');

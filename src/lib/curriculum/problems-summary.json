@@ -1,0 +1,204 @@
+{
+  "totalProblems": 4114,
+  "generatedAt": "2026-11-16T01:13:53.319Z",
+  "topicBreakdown": {
+    "Recursion": {
+      "total": 7,
+      "core": 3,
+      "practice": 4,
+      "optional": 0
+    },
+    "Arrays": {
+      "total": 207,
+      "core": 150,
+      "practice": 32,
+      "optional": 25
+    },
+    "Strings": {
+      "total": 178,
+      "core": 123,
+      "practice": 30,
+      "optional": 25
+    },
+    "Matrix": {
+      "total": 57,
+      "core": 47,
+      "practice": 5,
+      "optional": 5
+    },
+    "Hashing": {
+      "total": 263,
+      "core": 175,
+      "practice": 45,
+      "optional": 43
+    },
+    "Linked List": {
+      "total": 30,
+      "core": 21,
+      "practice": 1,
+      "optional": 8
+    },
+    "Stacks": {
+      "total": 67,
+      "core": 39,
+      "practice": 18,
+      "optional": 10
+    },
+    "Queues": {
+      "total": 6,
+      "core": 5,
+      "practice": 0,
+      "optional": 1
+    },
+    "Sorting Algorithms": {
+      "total": 122,
+      "core": 89,
+      "practice": 16,
+      "optional": 17
+    },
+    "Binary Search": {
+      "total": 108,
+      "core": 44,
+      "practice": 31,
+      "optional": 33
+    },
+    "Two Pointers": {
+      "total": 159,
+      "core": 101,
+      "practice": 28,
+      "optional": 30
+    },
+    "Sliding Window": {
+      "total": 109,
+      "core": 54,
+      "practice": 29,
+      "optional": 26
+    },
+    "Bit Manipulation": {
+      "total": 125,
+      "core": 91,
+      "practice": 19,
+      "optional": 15
+    },
+    "Binary Trees": {
+      "total": 9,
+      "core": 6,
+      "practice": 1,
+      "optional": 2
+    },
+    "Binary Search Trees": {
+      "total": 9,
+      "core": 4,
+      "practice": 0,
+      "optional": 5
+    },
+    "Heaps": {
+      "total": 61,
+      "core": 34,
+      "practice": 16,
+      "optional": 11
+    },
+    "Tries": {
+      "total": 29,
+      "core": 12,
+      "practice": 8,
+      "optional": 9
+    },
+    "Graphs": {
+      "total": 278,
+      "core": 152,
+      "practice": 41,
+      "optional": 85
+    },
+    "Disjoint Set Union": {
+      "total": 77,
+      "core": 37,
+      "practice": 23,
+      "optional": 17
+    },
+    "Segment Tree": {
+      "total": 39,
+      "core": 4,
+      "practice": 18,
+      "optional": 17
+    },
+    "Backtracking": {
+      "total": 73,
+      "core": 38,
+      "practice": 18,
+      "optional": 17
+    },
+    "Greedy": {
+      "total": 395,
+      "core": 204,
+      "practice": 117,
+      "optional": 74
+    },
+    "Divide and Conquer": {
+      "total": 59,
+      "core": 29,
+      "practice": 18,
+      "optional": 12
+    },
+    "1D Dynamic Programming": {
+      "total": 602,
+      "core": 190,
+      "practice": 246,
+      "optional": 166
+    },
+    "Advanced Graphs": {
+      "total": 73,
+      "core": 19,
+      "practice": 32,
+      "optional": 22
+    },
+    "Math and Number Theory": {
+      "total": 228,
+      "core": 94,
+      "practice": 73,
+      "optional": 61
+    },
+    "String Matching": {
+      "total": 37,
+      "core": 9,
+      "practice": 15,
+      "optional": 13
+    },
+    "Game Theory": {
+      "total": 29,
+      "core": 15,
+      "practice": 8,
+      "optional": 6
+    },
+    "OOP and Design": {
+      "total": 134,
+      "core": 64,
+      "practice": 29,
+      "optional": 41
+    },
+    "Competitive Programming": {
+      "total": 71,
+      "core": 24,
+      "practice": 11,
+      "optional": 36
+    },
+    "Uncategorized": {
+      "total": 473,
+      "core": 170,
+      "practice": 35,
+      "optional": 268
+    }
+  },
+  "difficultyBreakdown": {
+    "Easy": 976,
+    "Medium": 2148,
+    "Hard": 990
+  },
+  "importanceBreakdown": {
+    "Core": 2047,
+    "Practice": 967,
+    "Optional": 1100
+  },
+  "paidOnlyCount": 790,
+  "uncategorizedCount": 473
+}
