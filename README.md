@@ -1,5 +1,4 @@
-# DSA Tracker
-
+# DAS — DSA Tracker
 A Next.js web application for tracking LeetCode problem-solving progress with curriculum-based learning paths, topic tracking, and data visualization.
 
 ## Features
