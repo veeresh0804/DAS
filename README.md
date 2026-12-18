@@ -1,126 +1,117 @@
 # DAS — DSA Tracker
-A Next.js web application for tracking LeetCode problem-solving progress with curriculum-based learning paths, topic tracking, and data visualization.
+
+A Next.js application for planning data structures and algorithms practice, tracking LeetCode progress, and revisiting problems over time.
 
 ## Features
 
-- **Topic Selection** - Mark learned/unlearned topics across 36 DSA categories
-- **Curriculum View** - Browse 4,114 problems organized by topic with prerequisite tracking
-- **Dashboard** - Personalized recommendations, progress stats, and streak tracking
-- **Bookmarks** - Save and manage problems for later review
-- **Admin Panel** - Manage problems, users, and application settings
+| Area | What you can do |
+| --- | --- |
+| Dashboard (`/dashboard`) | View progress and personalized recommendations |
+| My Topics (`/my-topics`) | Mark topics as learned |
+| Sorted curriculum (`/curriculum/sorted`) | Browse problems by topic and see prerequisite requirements |
+| Daily practice (`/practice`) | Get a daily queue and set weekly goals |
+| Notebook (`/notebook`) | Save and search problem notes |
+| Revision (`/revision`) | Review problems on a spaced schedule |
+| Coding interviews (`/interview/coding`) | Run timed practice sessions and record reflections |
+| Java roadmap (`/java-roadmap`) | Track Java learning topics |
 
-### Practice features (November 23, 2026)
+The app also includes a problem browser, bookmarks, preparation questions, profile settings, and admin pages.
 
-- `/practice`: up to five daily recommendations, with due recall first, difficulty matched to experience, and weekly problem/topic targets. The week starts on Monday in your browser’s time zone. Distinct topics newly marked learned count from when tracking was enabled; existing topics are not retroactively counted.
-- `/notebook`: searchable per-problem notes for approach, failed assumptions, edge cases, takeaways, and confidence. Recent notes show the latest 30; search reopens older entries. Problem links support `?problem=two-sum`.
-- `/revision`: problem recall alongside the existing Java revision system. Solves schedule a first review after one day. Normal recall progresses through 3, 7 and 14-day intervals; weak recall resets to one day and confidence 5 advances faster.
-- Locked curriculum problems list missing prerequisites with links that focus the matching topic card. Unlocked problems link to their notebook entry.
-- `/interview/coding`: topic/difficulty filters, a persisted countdown, and saved hints, confidence, outcome, and reflection. One active session per user; self-assessments do not automatically mark solves or verification.
+## Requirements
 
-Migration `004_practice_features.sql` adds private practice tables, solve-to-review scheduling, and learned-topic event tracking. New tables are accessed through authenticated server handlers and are not exposed through the Data API. No new npm packages were added; authentication, streak calculations, admin behavior, bookmarks, reports, and theme tokens were preserved.
+- Node.js 22.18 or newer and npm
+- A Neon project with Managed Better Auth and the Data API enabled
+- Neon CLI if you use the CLI commands below
 
-The migration was tested on `practice-features-20261123` before production. Regression tests cover queue selection, recall intervals, and time-zone/week boundaries. `scripts/verify-practice.mjs` checks live persistence, isolation, validation, goal tracking, and concurrent recall completion using recorded disposable users. Use the feature branch environment, or explicitly pass `--production` for disposable production smoke tests; remove those fixtures afterward with `node scripts/cleanup-neon-tests.mjs`.
+## Local setup
 
-Verification completed on November 23: 18 regression tests, 11 live practice checks and all 16 existing backend checks passed. Typecheck and production build passed. Lint has zero errors and nine pre-existing warnings. Browser checks covered saved goals, solve-to-review scheduling, notes and deep links, recall completion, interview timer reload/history, prerequisite focus, and the notebook layout at mobile width. Test accounts were removed. The temporary test branch expires November 30; the app remains configured for production. No public hosting deployment was performed.
+1. Clone the repository and install dependencies.
 
-## Tech Stack
+   ```sh
+   git clone https://github.com/veeresh0804/DAS.git
+   cd DAS
+   npm ci
+   ```
 
-- **Framework**: Next.js 16 (React 19)
-- **Database and authentication**: Neon Postgres, Managed Better Auth, and Data API
-- **Styling**: Tailwind CSS 4
-- **Language**: TypeScript
+2. Copy `.env.example` to `.env` and configure the selected Neon branch. You can also pull branch credentials with the authenticated Neon CLI.
 
-## Getting Started
+   ```sh
+   neon env pull --file .env
+   ```
 
-### Prerequisites
+   Review the resulting values before continuing. Keep app-specific settings in `.env.local` and preserve any existing cookie secret when refreshing credentials.
 
-- Node.js 22.18+
-- Neon project with Auth and Data API enabled (see [migration and operations](NEON-MIGRATION.md))
+3. Set the following values for your environment.
 
-### Installation
+   | Variable | Purpose |
+   | --- | --- |
+   | `DATABASE_URL` | Pooled server-side database connection |
+   | `DATABASE_URL_UNPOOLED` | Direct connection for migrations |
+   | `NEON_AUTH_BASE_URL` | Neon Auth endpoint |
+   | `NEON_AUTH_JWKS_URL` | Auth signing keys endpoint |
+   | `NEON_DATA_API_URL` | Server-side Data API endpoint |
+   | `NEXT_PUBLIC_NEON_DATA_API_URL` | Public Data API endpoint, matching the selected branch |
+   | `NEON_AUTH_COOKIE_SECRET` | Random secret of at least 32 characters |
+   | `NEXT_PUBLIC_SITE_URL` | App origin, such as `http://localhost:3000` |
 
-```bash
-git clone <repo-url>
-cd das-tracker
-npm install
-```
+   Never commit credentials or place database passwords in public variables. The example file contains placeholders only.
 
-### Environment Variables
+4. Apply migrations and seed the catalog. Confirm the connection points to the intended branch first.
 
-The authenticated Neon CLI preserves existing settings when pulling branch credentials:
+   ```sh
+   npm run db:migrate
+   npm run seed
+   neon data-api refresh-schema
+   ```
 
-```
-neon env pull --file .env
-```
+   Migrations are tracked in `neon/migrations`. The seed command upserts catalog records and preserves user records. If you switch branches, update the public Data API URL and restart the app.
 
-### Development
+5. Start the development server.
 
-```bash
-npm run dev        # Start dev server on http://localhost:3000
-npm run build      # Production build
-npm run start      # Start production server
-```
+   ```sh
+   npm run dev
+   ```
 
-### Database Setup
+   Open [http://localhost:3000](http://localhost:3000).
 
-Set the app settings from `.env.example` in `.env.local`, including the public Data API URL and a random cookie secret. Never expose database credentials as public variables.
+## Commands
 
-1. Apply versioned Neon migrations: `npm run db:migrate`
-2. Seed the catalog: `npm run seed`
-3. Refresh the Data API schema: `neon data-api refresh-schema`
-
-## Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the production app |
+| `npm start` | Serve the production build |
+| `npm test` | Run regression tests |
+| `npm run typecheck` | Check TypeScript |
 | `npm run lint` | Run ESLint |
-| `npm run typecheck` | TypeScript type checking |
-| `npm run seed` | Seed database with problems |
-| `npm test` | Run Node regression tests |
-| `npm run backend:verify -- http://localhost:3000` | Run live Neon isolation and persistence checks |
+| `npm run db:migrate` | Apply versioned database migrations |
+| `npm run seed` | Upsert catalog data |
+| `npm run curriculum:validate` | Recalculate and validate curriculum prerequisites and update catalog files |
+| `npm run backend:verify -- http://localhost:3000` | Check the running app against the configured Neon branch |
 
-## Project Structure
+Live verification creates disposable accounts and records their IDs in the OS temporary directory. Review the target branch and follow the cleanup guidance in [NEON-MIGRATION.md](NEON-MIGRATION.md) before using the cleanup script. Practice verification and cleanup scripts contain project and branch safeguards that must be reviewed for other projects.
 
+## Deployment
+
+For a hosted deployment, configure the environment variables above in the hosting provider and use the production app origin for `NEXT_PUBLIC_SITE_URL`. Configure the origin in Neon Auth as required. Set public variables before building, since Next.js embeds them in the client bundle. Apply migrations and seed the intended database branch before serving traffic.
+
+Email/password authentication requires Neon Auth. GitHub sign-in also requires GitHub OAuth credentials configured in Neon Auth. Optional LeetCode verification uses `LEETCODE_SESSION` and `LEETCODE_CSRF` on the server and a trusted linked username. Manual progress tracking remains available.
+
+## Project layout
+
+```text
+src/app/                 Next.js pages and API routes
+src/components/          Shared UI and feature components
+src/lib/curriculum/      Catalog data and curriculum utilities
+src/lib/neon/            Neon clients, authentication and database access
+src/lib/db/              Application data access
+neon/migrations/         Versioned database migrations
+scripts/                 Migration, seed and verification tools
+tests/                   Regression tests
 ```
-src/
-├── app/              # Next.js App Router pages
-│   ├── curriculum/   # Problem listing & sorted views
-│   ├── dashboard/    # Main dashboard
-│   ├── my-topics/    # Topic selection
-│   ├── profile/      # User profile
-│   └── api/          # API routes
-├── components/       # React components
-│   ├── dashboard/    # Dashboard widgets
-│   ├── layout/       # Sidebar, navigation
-│   └── ui/           # Shared UI components
-├── lib/              # Utilities & database functions
-│   ├── db/           # Database operations
-│   ├── neon/         # Auth, clients, and server-only SQL
-│   └── curriculum/   # Problem data & sorting
-└── scripts/          # DB setup & seed scripts
-```
 
-## Core Pages
+## Operations
 
-| Page | Route | Description |
-|------|-------|-------------|
-| Dashboard | `/dashboard` | Overview, recommendations, progress |
-| My Topics | `/my-topics` | Select learned DSA topics |
-| Sorted Problems | `/curriculum/sorted` | Problems by topic with prerequisites |
-| Bookmarks | `/bookmarks` | Saved problems |
-| Profile | `/profile` | User stats and settings |
+See [NEON-MIGRATION.md](NEON-MIGRATION.md) for migration history, verification details, and authentication setup. Legacy Supabase scripts and SQL remain as historical material. The application runtime uses Neon.
 
-## Database Schema
-
-Key tables in Neon:
-
-- **profiles** - User profiles with learned topics
-- **user_progress** - Problem solve status per user
-- **leetcode_problems** - Problem catalog with topics and difficulty
-- **bookmarks** - Saved problem references
-
-## License
-
-Private - Internal use only
+This project is private.
